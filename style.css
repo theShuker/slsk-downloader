@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light dark;
+  --accent: light-dark(oklch(52% 0.2 265), oklch(78% 0.14 250));
+  --on-accent: light-dark(white, oklch(20% 0.02 265));
+  --ok: light-dark(oklch(50% 0.15 150), oklch(78% 0.17 150));
+  --warn: light-dark(oklch(55% 0.15 60), oklch(80% 0.15 70));
+  --bad: light-dark(oklch(52% 0.2 25), oklch(72% 0.17 25));
+  --surface: light-dark(oklch(99% 0 0), oklch(20% 0.01 265));
+  --surface-2: light-dark(oklch(95% 0.005 265), oklch(26% 0.01 265));
+  --line: light-dark(oklch(88% 0.005 265), oklch(34% 0.01 265));
+  --muted: light-dark(oklch(45% 0.01 265), oklch(72% 0.01 265));
+  accent-color: var(--accent);
+  scrollbar-color: var(--muted) transparent;
+  font: 15px/1.45 system-ui, sans-serif;
+  background: var(--surface);
+}
+body { max-inline-size: 1000px; margin: 0 auto; padding: 1.5rem 1rem 4rem }
+header { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  h1 { margin: 0; font-size: 1.4rem } #st { color: var(--muted); margin-inline-end: auto } }
+button { font: inherit; padding: .35em .9em; border-radius: .5em; border: 1px solid var(--line); background: var(--surface-2); color: inherit; cursor: pointer;
+  &:hover { border-color: var(--accent) } &[aria-disabled="true"] { opacity: .6; cursor: progress }
+  &.primary { background: var(--accent); color: var(--on-accent); border-color: transparent } }
+textarea, select, input:not([type=checkbox]) { font: inherit; inline-size: 100%; box-sizing: border-box; padding: .45em .6em;
+  border: 1px solid var(--line); border-radius: .5em; background: var(--surface); color: inherit }
+textarea { field-sizing: content; min-block-size: 5lh; max-block-size: 20lh; resize: vertical }
+#add { margin-block: 1.25rem; display: grid; gap: .5rem;
+  .row { display: flex; gap: .5rem; flex-wrap: wrap } label { font-weight: 600 } }
+
+/* settings dialog */
+dialog { border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem 1.5rem; inline-size: min(32rem, 100% - 2rem); background: var(--surface); color: inherit;
+  &::backdrop { background: rgb(0 0 0 / .4); backdrop-filter: blur(2px) }
+  form { display: grid; gap: .75rem } h2 { margin: 0 } label { display: grid; gap: .2rem } .check { display: flex; gap: .5rem; align-items: center }
+  .hint { color: var(--muted); font-size: .85em } menu { display: flex; gap: .5rem; justify-content: end; padding: 0; margin: 0 } }
+@media (prefers-reduced-motion: no-preference) {
+  dialog, dialog::backdrop { transition: opacity .2s, translate .2s, display .2s, overlay .2s; transition-behavior: allow-discrete }
+  dialog:not([open]), dialog:not([open])::backdrop { opacity: 0; translate: 0 .5rem }
+  @starting-style { dialog[open], dialog[open]::backdrop { opacity: 0; translate: 0 .5rem } }
+}
+
+/* tabs: the underline is one pseudo-element tethered to the selected tab via anchor positioning */
+.tablist { display: flex; gap: .25rem; position: relative; border-block-end: 1px solid var(--line); overflow-x: auto;
+  &::before { content: ""; position: absolute; position-anchor: --tab; block-size: 0; border-block-end: 3px solid var(--accent);
+    inset-block-start: calc(anchor(self-end) - 3px); inset-inline-start: anchor(self-start); inset-inline-end: anchor(self-end);
+    @media (prefers-reduced-motion: no-preference) { transition: inset .2s } }
+  button { flex: none; border: 0; background: none; border-radius: .5em .5em 0 0; padding: .5em 1em; color: var(--muted) }
+  [aria-selected="true"] { color: var(--accent); anchor-name: --tab } }
+@supports not (position-anchor: --tab) {
+  .tablist::before { content: none }
+  .tablist [aria-selected="true"] { border-block-end: 3px solid var(--accent); padding-block-end: calc(.5em - 3px) }
+}
+.panels { display: grid; > * { grid-area: 1 / 1 } }
+
+/* table */
+/* no inner scroll box: the page scrolls, the sticky header sticks to the viewport */
+.table-wrapper { container-type: inline-size }
+table { inline-size: 100%; border-collapse: separate; border-spacing: 0 }
+caption { text-align: start; color: var(--muted); padding: .5rem 0; font-size: .9em }
+thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--surface) }
+th, td { padding: .4rem .6rem; border-block-end: 1px solid var(--line); text-align: start; vertical-align: middle }
+thead th { font-size: .8em; text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+tbody th { font-weight: 500 }
+tbody tr:hover { background: var(--surface-2) }
+td.info { color: var(--muted); font-size: .85em; overflow-wrap: anywhere }
+.state { white-space: nowrap; font-size: .9em;
+  &[data-s="done"] { color: var(--ok) } &[data-s="retry"], &[data-s="peer queue"] { color: var(--warn) }
+  &[data-s="failed"], &[data-s="error"], &[data-s="not found"] { color: var(--bad) } }
+progress { inline-size: 7rem }
+.del { padding: .1em .55em; border-color: transparent; background: none; &:hover { color: var(--bad); border-color: var(--bad) } }
+@container (width < 640px) {
+  table, thead, tbody, tr, th, td { display: block }
+  thead { display: none }
+  tr { padding: .5rem 0; border-block-end: 1px solid var(--line); position: relative }
+  th, td { border: 0; padding: .1rem 2.5rem .1rem .25rem }
+  td.act { position: absolute; inset: .5rem 0 auto auto; padding: 0 }
+}
+
+/* toasts */
+/* toasts live in the top layer, so the container can't lay them out: stack them with sibling-index() */
+[popover].toast { position: fixed; margin: 0; inset: auto 1rem 1rem auto; /* fallback: no stacking */ inset: auto 1rem calc(1rem + (sibling-index() - 1) * 4.25rem) auto; border: 1px solid var(--line); border-radius: .75rem; padding: .5rem .5rem .5rem 1rem;
+  background: var(--surface-2); color: inherit; gap: .75rem; align-items: center; max-inline-size: min(28rem, 100vw - 2rem);
+  &:popover-open { display: flex } &.err { border-color: var(--bad) }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity .2s, translate .2s, display .2s, overlay .2s; transition-behavior: allow-discrete;
+    &:not(:popover-open) { opacity: 0; translate: 0 .5rem } @starting-style { &:popover-open { opacity: 0; translate: 0 .5rem } } } }
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }

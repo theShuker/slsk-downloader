@@ -1,0 +1,17 @@
+{
+  "name": "slsk-downloader",
+  "version": "1.0.0",
+  "description": "Soulseek batch music downloader with a web UI: download track lists and Spotify / Apple Music playlists in FLAC or MP3",
+  "license": "MIT",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js",
+    "start": "node --no-warnings=ExperimentalWarning server.js"
+  },
+  "dependencies": {
+    "slsk-client": "^2.0.2",
+    "spotify-url-info": "^3.3.3"
+  }
+}

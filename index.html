@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>slsk downloader</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>🎧 slsk downloader</h1>
+  <span id="st" role="status">…</span>
+  <button type="button" commandfor="settings" command="show-modal" aria-haspopup="dialog">⚙︎ <span data-i18n="settings.title"></span></button>
+</header>
+
+<dialog id="settings" closedby="any" aria-labelledby="settings-title">
+  <form id="cfg">
+    <h2 id="settings-title" data-i18n="settings.title"></h2>
+    <label><span data-i18n="settings.user"></span>
+      <input name="user" id="username" autocomplete="username" spellcheck="false" autocapitalize="off" autocorrect="off" required></label>
+    <label><span data-i18n="settings.pass"></span>
+      <input type="password" name="pass" id="current-password" autocomplete="current-password" enterkeyhint="done">
+      <span class="hint" id="pass-hint"></span></label>
+    <label><span data-i18n="settings.downloadDir"></span> <input name="downloadDir" spellcheck="false" autocomplete="off"></label>
+    <label><span data-i18n="settings.shareDir"></span> <input name="shareDir" spellcheck="false" autocomplete="off" data-i18n-placeholder="settings.shareDirPlaceholder">
+      <span class="hint" data-i18n="settings.shareDirHint"></span></label>
+    <label><span data-i18n="settings.lang"></span>
+      <select name="lang" id="lang"><option value="" data-i18n="settings.langAuto"></option></select></label>
+    <label class="check"><input type="checkbox" name="preferFlac"> <span data-i18n="settings.preferFlac"></span></label>
+    <menu>
+      <button type="button" commandfor="settings" command="close" data-i18n="settings.cancel"></button>
+      <button class="primary" data-i18n="settings.save"></button>
+    </menu>
+  </form>
+</dialog>
+
+<form id="add">
+  <label for="list" data-i18n="add.label"></label>
+  <textarea id="list" name="list" required data-i18n-placeholder="add.placeholder"></textarea>
+  <div class="row">
+    <button class="primary" id="add-btn" data-i18n="add.submit"></button>
+    <button type="button" commandfor="tracks" command="--retry" data-i18n="add.retry"></button>
+  </div>
+</form>
+
+<div class="tabs" id="tracks">
+  <div class="tablist" focusgroup="tablist nomemory" data-i18n-aria-label="tabs.label">
+    <button type="button" id="tab-queue" aria-selected="true" focusgroupstart></button>
+    <button type="button" id="tab-done"></button>
+  </div>
+  <div class="panels">
+    <div role="tabpanel" id="panel-queue" aria-labelledby="tab-queue"></div>
+    <div role="tabpanel" id="panel-done" aria-labelledby="tab-done" hidden="until-found"></div>
+  </div>
+</div>
+
+<template id="table-tpl">
+  <div class="table-wrapper" role="region">
+    <table><caption></caption>
+      <thead><tr><th scope="col" data-i18n="table.track"></th><th scope="col" data-i18n="table.state"></th><th scope="col" data-i18n="table.progress"></th><th scope="col" data-i18n="table.source"></th><th scope="col"><span class="sr-only" data-i18n="table.actions"></span></th></tr></thead>
+      <tbody></tbody></table>
+  </div>
+</template>
+<template id="row-tpl">
+  <tr><th scope="row"></th><td><span class="state"></span></td><td><progress max="1"></progress></td><td class="info"></td>
+    <td class="act"><button type="button" class="del" commandfor="tracks" command="--delete">✕</button></td></tr>
+</template>
+
+<div id="toasts" role="region" data-i18n-aria-label="toast.region"></div>
+<div id="announce" class="sr-only" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
